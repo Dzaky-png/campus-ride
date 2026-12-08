@@ -1,0 +1,6 @@
+{
+  "name": "Campus Ride",
+  "description": "Platform pemesanan tumpangan khusus mahasiswa Universitas Bangka Belitung (UBB), Balunijuk, Kabupaten Bangka.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
