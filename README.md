@@ -1,6 +1,6 @@
-# Campus Ride — Platform Tumpangan Mahasiswa (Pangkalpinang ↔ UBB Balunijuk)
+# Campus Ride — Aplikasi Gojek Versi Mahasiswa (Pangkalpinang ↔ UBB Balunijuk)
 
-Aplikasi web pemesanan tumpangan khusus mahasiswa Universitas Bangka Belitung (UBB), Balunijuk, Kabupaten Bangka dengan arsitektur **frontend** dan **backend** yang terpisah secara eksplisit.
+Aplikasi web pemesanan tumpangan khusus mahasiswa Universitas Bangka Belitung (UBB), Balunijuk, Kabupaten Bangka dengan **frontend** dan **backend** yang terpisah secara eksplisit.
 
 ## Struktur Folder Proyek
 
