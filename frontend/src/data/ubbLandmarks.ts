@@ -1,4 +1,5 @@
 import { CampusLandmark, TravelDirection } from '../types/campusRide';
+import heroImage from '../assets/images/ubb_campus_hero.jpg';
 
 export const UBB_CENTER = {
   lat: -2.0736,
@@ -10,7 +11,7 @@ export const PANGKALPINANG_CENTER = {
   lng: 106.1132,
 };
 
-export const HERO_IMAGE_PATH = '/src/assets/images/hero_campus_ride_1796724969462.jpg';
+export const HERO_IMAGE_PATH = heroImage;
 
 const DRIVER_AVATARS: Record<number, string> = {
   1: '/src/assets/images/driver_avatar_1_1796724969077.jpg',

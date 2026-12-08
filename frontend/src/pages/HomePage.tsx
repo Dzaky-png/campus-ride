@@ -135,7 +135,7 @@ export function HomePage() {
               {!heroImgFailed ? (
                 <img
                   src={HERO_IMAGE_PATH}
-                  alt="Mahasiswa mengendarai sepeda motor di area gerbang kampus Universitas Bangka Belitung"
+                  alt="Lambang Universitas Bangka Belitung di area kampus terpadu"
                   referrerPolicy="no-referrer"
                   onError={() => setHeroImgFailed(true)}
                   className="w-full h-full object-cover"

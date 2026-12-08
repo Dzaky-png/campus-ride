@@ -5,6 +5,13 @@ import { formatDistanceMeters, UBB_CENTER } from '../data/ubbLandmarks';
 
 interface CampusMapProps {
   pickup?: { lat: number; lng: number; label?: string } | null;
+  pickupMarkers?: Array<{
+    bookingId: number;
+    lat: number;
+    lng: number;
+    pickupAddress: string;
+    passengerName: string;
+  }>;
   dropoff?: { lat: number; lng: number; label?: string } | null;
   routeCoordinates?: [number, number][];
   routeSource?: 'osrm' | 'fallback';
@@ -28,6 +35,7 @@ function escapeHtml(text: string): string {
 
 export function CampusMap({
   pickup,
+  pickupMarkers = [],
   dropoff,
   routeCoordinates = [],
   routeSource = 'osrm',
@@ -226,7 +234,28 @@ export function CampusMap({
       boundsPoints.push([pickup.lat, pickup.lng]);
     }
 
-    // 6. Titik Tujuan (Dropoff)
+    // 6. Titik jemput pesanan masuk pada peta pengendara
+    for (const booking of pickupMarkers) {
+      const markerIcon = L.divIcon({
+        className: 'booking-pickup-marker',
+        html: `<div style="display:flex;flex-direction:column;align-items:center;">
+          <div style="padding:3px 8px;border-radius:8px;background:#d97706;color:#fff;font-size:11px;font-weight:700;border:2px solid #fff;box-shadow:0 4px 10px rgba(217,119,6,0.35);white-space:nowrap;">Jemput #${booking.bookingId}</div>
+          <div style="width:10px;height:10px;border-radius:9999px;background:#d97706;border:2px solid #fff;margin-top:2px;"></div>
+        </div>`,
+        iconSize: [92, 38],
+        iconAnchor: [46, 34],
+      });
+      L.marker([booking.lat, booking.lng], { icon: markerIcon })
+        .bindPopup(
+          `<strong>Titik Jemput Pesanan #${booking.bookingId}</strong><br/>
+          ${escapeHtml(booking.pickupAddress)}<br/>
+          <span>Penumpang: ${escapeHtml(booking.passengerName)}</span>`
+        )
+        .addTo(group);
+      boundsPoints.push([booking.lat, booking.lng]);
+    }
+
+    // 7. Titik Tujuan (Dropoff)
     if (dropoff) {
       const dropoffIcon = L.divIcon({
         className: 'dropoff-marker',
@@ -254,6 +283,7 @@ export function CampusMap({
     }
   }, [
     pickup,
+    pickupMarkers,
     dropoff,
     routeCoordinates,
     routeSource,

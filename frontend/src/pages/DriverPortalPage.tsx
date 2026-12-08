@@ -1,4 +1,4 @@
-import { FormEvent, useCallback, useEffect, useState } from 'react';
+import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Bike, Car, CheckCircle2, MapPin, RefreshCw, ShieldAlert } from 'lucide-react';
 import { CampusMap } from '../components/CampusMap';
@@ -73,6 +73,17 @@ export function DriverPortalPage() {
   const [licensePlate, setLicensePlate] = useState('');
 
   const [incomingBookings, setIncomingBookings] = useState<Booking[]>([]);
+  const pickupMarkers = useMemo(
+    () =>
+      incomingBookings.map((booking) => ({
+        bookingId: booking.booking_id,
+        lat: booking.pickup_location.lat,
+        lng: booking.pickup_location.lng,
+        pickupAddress: booking.pickup_address,
+        passengerName: booking.passenger_name,
+      })),
+    [incomingBookings]
+  );
   const [loadingBookings, setLoadingBookings] = useState(false);
   const [saving, setSaving] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -588,7 +599,7 @@ export function DriverPortalPage() {
                   Posisi Pengendara di Peta UBB &amp; Pangkalpinang
                 </h2>
                 <p className="text-xs text-slate-600">
-                  Klik titik di peta untuk memperbarui koordinat current_location Anda saat ini.
+                  Klik peta untuk memperbarui lokasi Anda. Titik jemput pesanan masuk ditandai dengan label oranye.
                 </p>
               </div>
               <select
@@ -617,6 +628,7 @@ export function DriverPortalPage() {
                 lng: driverLng || UBB_CENTER.lng,
                 label: 'Posisi Anda Saat Ini',
               }}
+              pickupMarkers={pickupMarkers}
               landmarks={ALL_LANDMARKS}
               onMapClick={handleUpdateLocation}
               onSelectLandmark={(lm) => handleUpdateLocation(lm.lat, lm.lng)}
